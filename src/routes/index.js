@@ -3,11 +3,11 @@ const router = express.Router();
 
 // Import route modules here
 const teamsRoutes = require("./teams.routes");
-// const matchesRoutes = require('./matches.routes');
+const apiFootballRoutes = require("./apiFootball.routes");
 
 // Use route modules
 router.use("/teams", teamsRoutes);
-// router.use('/matches', matchesRoutes);
+router.use("/football", apiFootballRoutes);
 
 // API info endpoint
 router.get("/", (req, res) => {
@@ -15,8 +15,9 @@ router.get("/", (req, res) => {
     message: "Football Stats API v1",
     endpoints: {
       teams: "/api/v1/teams",
-      matches: "/api/v1/matches",
-      // Add more endpoints as you create them
+      football: "/api/v1/football",
+      barcelonaLastMatch: "/api/v1/football/barcelona/last-match",
+      lamineYamal: "/api/v1/football/players/lamine-yamal",
     },
   });
 });
